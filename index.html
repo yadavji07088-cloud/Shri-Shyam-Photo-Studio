@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090713">
+<title>Shri Shyam | Photo Studio & Gift Gallery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+--bg:#090713;
+--white:#f8f5ff;
+--muted:#aaa3bd;
+--purple:#a879ff;
+--cyan:#65e7f5;
+--pink:#ff7bc8;
+--line:rgba(190,164,255,.17);
+}
+
+* {
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+html {
+scroll-behavior:smooth;
+scroll-padding-top:85px;
+}
+
+body {
+font-family:"DM Sans",sans-serif;
+background:var(--bg);
+color:var(--white);
+overflow-x:hidden;
+}
+
+body:before {
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:-1;
+background:
+radial-gradient(ellipse at 12% 12%,rgba(137,75,255,.16),transparent 32%),
+radial-gradient(ellipse at 88% 35%,rgba(49,208,230,.10),transparent 30%),
+linear-gradient(180deg,#090713,#0c0918 60%,#090713);
+}
+
+a {
+text-decoration:none;
+color:inherit;
+}
+
+.container {
+width:min(1160px,calc(100% - 40px));
+margin:auto;
+}
+
+.announcement {
+padding:10px;
+text-align:center;
+background:linear-gradient(90deg,#5c2c99,#8a42b5,#276e8c);
+font-size:12px;
+}
+
+header {
+position:sticky;
+top:0;
+z-index:50;
+background:rgba(9,7,19,.88);
+backdrop-filter:blur(18px);
+border-bottom:1px solid var(--line);
+}
+
+.nav {
+height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.brand {
+display:flex;
+align-items:center;
+gap:11px;
+font-family:Outfit,sans-serif;
+font-weight:800;
+}
+
+.brand-mark {
+width:43px;
+height:43px;
+display:grid;
+place-items:center;
+border-radius:14px;
+background:linear-gradient(135deg,var(--purple),#5a39a7,var(--cyan));
+box-shadow:0 0 28px #a879ff55;
+font-size:21px;
+}
+
+.brand small {
+display:block;
+font-size:9px;
+letter-spacing:2px;
+color:var(--cyan);
+}
+
+nav {
+display:flex;
+gap:25px;
+font-size:13px;
+font-weight:600;
+color:#d1cadd;
+}
+
+nav a:hover {
+color:var(--cyan);
+}
+
+.nav-cta,.btn {
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+border-radius:12px;
+padding:12px 17px;
+font-weight:800;
+font-size:13px;
+transition:.3s;
+}
+
+.nav-cta,.btn-primary {
+background:linear-gradient(110deg,#9b65f4,#6d57dc);
+color:white;
+box-shadow:0 8px 28px #8155dc38;
+}
+
+.btn-outline {
+border:1px solid #a879ff66;
+color:#eee5ff;
+background:#ffffff08;
+}
+
+.btn:hover {
+transform:translateY(-3px);
+}
+
+.hero {
+padding:80px 0 70px;
+}
+
+.hero-grid {
+display:grid;
+grid-template-columns:1.02fr .98fr;
+align-items:center;
+gap:45px;
+}
+
+.eyebrow {
+color:var(--cyan);
+font-size:11px;
+font-weight:800;
+letter-spacing:2px;
+text-transform:uppercase;
+}
+
+h1,h2,h3 {
+font-family:Outfit,sans-serif;
+}
+
+h1 {
+font-size:clamp(42px,6vw,72px);
+line-height:1.02;
+margin:20px 0;
+letter-spacing:-2px;
+}
+
+.gradient-text {
+background:linear-gradient(100deg,#fff,#c5a6ff,#66e9f3);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.hero-copy {
+max-width:550px;
+color:var(--muted);
+font-size:16px;
+line-height:1.85;
+}
+
+.hero-actions {
+display:flex;
+gap:13px;
+flex-wrap:wrap;
+margin-top:28px;
+}
+
+.hero-note {
+margin-top:25px;
+color:#c5bfd3;
+font-size:12px;
+}
+
+.live-dot {
+display:inline-block;
+width:8px;
+height:8px;
+border-radius:50%;
+background:#60e8b5;
+box-shadow:0 0 12px #60e8b5;
+margin-right:8px;
+}
+
+.visual {
+position:relative;
+min-height:475px;
+display:grid;
+place-items:center;
+}
+
+.orbit {
+position:absolute;
+width:410px;
+height:410px;
+border:1px solid #a879ff35;
+border-radius:50%;
+animation:spin 28s linear infinite;
+}
+
+.orbit:before,.orbit:after {
+content:"";
+position:absolute;
+width:9px;
+height:9px;
+border-radius:50%;
+background:var(--cyan);
+box-shadow:0 0 18px var(--cyan);
+}
+
+.orbit:before {
+top:45px;
+left:48px;
+}
+
+.orbit:after {
+bottom:55px;
+right:30px;
+background:var(--pink);
+box-shadow:0 0 18px var(--pink);
+}
+
+@keyframes spin {
+to { transform:rotate(360deg); }
+}
+
+.photo-frame {
+position:relative;
+width:min(370px,82vw);
+height:420px;
+border-radius:30px;
+padding:9px;
+background:linear-gradient(145deg,#a879ff,#65e7f5,#ff7bc8);
+box-shadow:0 25px 90px #8a54e944;
+transform:rotate(2deg);
+}
+
+.photo-frame img {
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:23px;
+}
+
+.float-card {
+position:absolute;
+z-index:2;
+padding:14px 17px;
+border:1px solid #ffffff25;
+background:#171329dd;
+backdrop-filter:blur(14px);
+border-radius:15px;
+box-shadow:0 12px 35px #0006;
+}
+
+.float-card strong {
+display:block;
+font:700 14px Outfit;
+}
+
+.float-card span {
+font-size:11px;
+color:var(--muted);
+}
+
+.float-one {
+left:-8px;
+bottom:55px;
+}
+
+.float-two {
+right:-12px;
+top:65px;
+}
+
+.section {
+padding:75px 0;
+}
+
+.section-head {
+text-align:center;
+margin-bottom:37px;
+}
+
+.kicker {
+font-size:10px;
+color:var(--cyan);
+font-weight:800;
+letter-spacing:2.5px;
+text-transform:uppercase;
+}
+
+.section-head h2 {
+font-size:clamp(30px,4vw,43px);
+margin:10px 0;
+}
+
+.section-head p {
+color:var(--muted);
+font-size:14px;
+line-height:1.7;
+}
+
+.service-grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:17px;
+}
+
+.service {
+overflow:hidden;
+border:1px solid var(--line);
+border-radius:19px;
+background:linear-gradient(145deg,#171329,#100d1d);
+transition:.3s;
+}
+
+.service:hover {
+transform:translateY(-7px);
+border-color:#a879ff88;
+box-shadow:0 18px 45px #0005;
+}
+
+.service img {
+width:100%;
+height:205px;
+object-fit:cover;
+display:block;
+}
+
+.service-body {
+padding:21px;
+}
+
+.service h3 {
+font-size:19px;
+margin-bottom:8px;
+}
+
+.service p {
+color:var(--muted);
+font-size:13px;
+line-height:1.7;
+}
+
+.service-tag {
+display:inline-block;
+margin-top:15px;
+color:var(--cyan);
+font-size:10px;
+font-weight:800;
+letter-spacing:1.4px;
+}
+
+.gallery-section {
+background:linear-gradient(180deg,#100d1c88,#100d1c);
+border-top:1px solid #ffffff0a;
+border-bottom:1px solid #ffffff0a;
+}
+
+.gallery {
+display:grid;
+grid-template-columns:1.2fr .8fr .8fr;
+grid-template-rows:190px 190px;
+gap:13px;
+}
+
+.gallery img {
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:16px;
+border:1px solid var(--line);
+transition:.35s;
+}
+
+.gallery img:hover {
+transform:scale(1.02);
+}
+
+.gallery img:first-child {
+grid-row:span 2;
+}
+
+.about-grid {
+display:grid;
+grid-template-columns:.9fr 1.1fr;
+gap:55px;
+align-items:center;
+}
+
+.about-art {
+min-height:330px;
+border-radius:24px;
+border:1px solid var(--line);
+background:linear-gradient(135deg,#24173b,#111a2b);
+display:grid;
+place-items:center;
+position:relative;
+}
+
+.camera {
+font-size:100px;
+filter:drop-shadow(0 15px 30px #0008);
+}
+
+.about-copy h2 {
+font-size:clamp(30px,4vw,42px);
+margin:13px 0;
+}
+
+.about-copy p {
+color:var(--muted);
+font-size:14px;
+line-height:1.9;
+}
+
+.features {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px;
+margin-top:22px;
+}
+
+.feature {
+padding:13px;
+border:1px solid var(--line);
+border-radius:12px;
+background:#ffffff05;
+font-size:12px;
+}
+
+.feature b {
+color:var(--cyan);
+margin-right:6px;
+}
+
+.contact-panel {
+border:1px solid #a879ff35;
+border-radius:24px;
+padding:36px;
+background:linear-gradient(120deg,#1a1230,#101b2b);
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+align-items:center;
+}
+
+.contact-panel h2 {
+font-size:clamp(28px,4vw,40px);
+margin:10px 0;
+}
+
+.contact-panel p {
+color:var(--muted);
+font-size:14px;
+line-height:1.8;
+}
+
+.contact-details {
+display:grid;
+gap:13px;
+}
+
+.contact-item {
+display:flex;
+align-items:center;
+gap:13px;
+padding:15px;
+border:1px solid var(--line);
+border-radius:13px;
+background:#ffffff06;
+}
+
+.contact-icon {
+width:39px;
+height:39px;
+display:grid;
+place-items:center;
+border-radius:12px;
+background:#a879ff20;
+font-size:18px;
+}
+
+.contact-item small {
+display:block;
+color:var(--muted);
+font-size:10px;
+margin-bottom:3px;
+}
+
+.contact-item b {
+font-size:13px;
+}
+
+footer {
+padding:30px 0;
+border-top:1px solid var(--line);
+text-align:center;
+color:var(--muted);
+font-size:12px;
+}
+
+.footer-brand {
+color:white;
+font:800 17px Outfit;
+margin-bottom:8px;
+}
+
+.whatsapp-float {
+position:fixed;
+right:20px;
+bottom:20px;
+z-index:60;
+width:56px;
+height:56px;
+border-radius:50%;
+display:grid;
+place-items:center;
+background:#20c76a;
+color:white;
+font-size:25px;
+box-shadow:0 8px 30px #20c76a55;
+}
+
+@media(max-width:900px) {
+nav { gap:14px; }
+.hero-grid { gap:20px; }
+.visual { min-height:410px; }
+.orbit { width:340px;height:340px; }
+.photo-frame { height:360px;width:310px; }
+.gallery { grid-template-rows:150px 150px; }
+}
+
+@media(max-width:700px) {
+.container {
+width:min(100% - 30px,560px);
+}
+
+.nav { height:68px; }
+nav { display:none; }
+
+.nav-cta {
+padding:10px 12px;
+font-size:11px;
+}
+
+.brand { font-size:15px; }
+
+.hero { padding:55px 0 45px; }
+
+.hero-grid {
+grid-template-columns:1fr;
+}
+
+.hero-copy { font-size:14px; }
+
+.visual {
+min-height:390px;
+margin-top:5px;
+}
+
+.orbit {
+width:315px;
+height:315px;
+}
+
+.photo-frame {
+width:275px;
+height:335px;
+}
+
+.float-one { left:0;bottom:35px; }
+.float-two { right:0;top:40px; }
+
+.section { padding:55px 0; }
+
+.service-grid {
+grid-template-columns:1fr 1fr;
+gap:11px;
+}
+
+.service img { height:135px; }
+.service-body { padding:13px; }
+.service h3 { font-size:15px; }
+.service p { font-size:11px; }
+
+.gallery {
+grid-template-columns:1fr 1fr;
+grid-template-rows:145px 145px 145px;
+}
+
+.gallery img:first-child {
+grid-row:span 2;
+}
+
+.about-grid {
+grid-template-columns:1fr;
+gap:25px;
+}
+
+.about-art { min-height:220px; }
+.camera { font-size:75px; }
+
+.contact-panel {
+grid-template-columns:1fr;
+padding:24px;
+gap:22px;
+}
+}
+
+@media(max-width:390px) {
+h1 { font-size:39px; }
+.hero-actions .btn { width:100%; }
+.features { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+✦ Your Memories, Our Art — Photo Studio & Gift Gallery, Gurugram
+</div>
+
+<header>
+<div class="container nav">
+
+<a class="brand" href="#home">
+<span class="brand-mark">✦</span>
+<span>
+SHRI SHYAM
+<small>PHOTO STUDIO · GIFT GALLERY</small>
+</span>
+</a>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#gallery">Gallery</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<a class="nav-cta" href="tel:+917053601929">
+☎ Call Now
+</a>
+
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+<div>
+<div class="eyebrow">Capture · Create · Celebrate</div>
+
+<h1>
+<span class="gradient-text">Make Every</span>
+<br>Moment Memorable.
+</h1>
+
+<p class="hero-copy">
+From capturing special moments to finding beautiful gifts — welcome to Shri Shyam Photo Studio & Gift Gallery. Contact us directly for service details and product availability.
+</p>
+
+<div class="hero-actions">
+<a class="btn btn-primary" href="#services">
+Explore Services ↗
+</a>
+
+<a class="btn btn-outline"
+href="https://wa.me/917053601929"
+target="_blank">
+WhatsApp Enquiry
+</a>
+</div>
+
+<div class="hero-note">
+<span class="live-dot"></span>
+Sector 4, Gurugram · Direct Store Enquiry
+</div>
+</div>
+
+<div class="visual">
+
+<div class="orbit"></div>
+
+<div class="photo-frame">
+<img
+src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85"
+alt="Professional Camera">
+</div>
+
+<div class="float-card float-one">
+<strong>📸 Photo Studio</strong>
+<span>Moments Worth Keeping</span>
+</div>
+
+<div class="float-card float-two">
+<strong>🎁 Gift Gallery</strong>
+<span>Gifts For Every Occasion</span>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="section" id="services">
+<div class="container">
+
+<div class="section-head">
+<div class="kicker">What We Offer</div>
+<h2>Explore Our Services</h2>
+<p>Photography and gifting services, all in one place.</p>
+</div>
+
+<div class="service-grid">
+
+<article class="service">
+<img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=800&q=85" alt="Photography">
+<div class="service-body">
+<h3>Photo Studio</h3>
+<p>Contact us for photography studio services and availability.</p>
+<span class="service-tag">PHOTOGRAPHY</span>
+</div>
+</article>
+
+<article class="service">
+<img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=800&q=85" alt="Gift Boxes">
+<div class="service-body">
+<h3>Gift Gallery</h3>
+<p>Gift ideas for birthdays, festivals and special occasions.</p>
+<span class="service-tag">GIFT COLLECTION</span>
+</div>
+</article>
+
+<article class="service">
+<img src="https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=800&q=85" alt="Gift Wrapping">
+<div class="service-body">
+<h3>Special Gifts</h3>
+<p>Explore gift options for the people who matter.</p>
+<span class="service-tag">CELEBRATE MOMENTS</span>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="section gallery-section" id="gallery">
+<div class="container">
+
+<div class="section-head">
+<div class="kicker">Visual Stories</div>
+<h2>Gallery Showcase</h2>
+<p>A glimpse of our studio and gift inspiration.</p>
+</div>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85" alt="Camera">
+<img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=700&q=85" alt="Gift Boxes">
+<img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=700&q=85" alt="Photography">
+<img src="https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=700&q=85" alt="Gift Wrapping">
+<img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=85" alt="Celebration">
+
+</div>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="container about-grid">
+
+<div class="about-art">
+<div class="camera">📷</div>
+</div>
+
+<div class="about-copy">
+
+<div class="kicker">A Little About Us</div>
+
+<h2>A Special Place For Every Occasion.</h2>
+
+<p>
+Shri Shyam Photo Studio & Gift Gallery is located in Sector 4, Gurugram. Contact the store directly for information about photo studio services and gift gallery items. Please confirm services, products, prices and availability with the store.
+</p>
+
+<div class="features">
+<div class="feature"><b>✦</b> Photo Studio</div>
+<div class="feature"><b>✦</b> Gift Gallery</div>
+<div class="feature"><b>✦</b> Direct Enquiry</div>
+<div class="feature"><b>✦</b> Local Store</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="container">
+
+<div class="contact-panel">
+
+<div>
+<div class="kicker">Let's Connect</div>
+
+<h2>Let's Talk.</h2>
+
+<p>
+Need information about a service or gift item? Give us a call or send us a message on WhatsApp.
+</p>
+
+<div class="hero-actions">
+<a class="btn btn-primary"
+href="https://wa.me/917053601929"
+target="_blank">
+Message on WhatsApp ↗
+</a>
+</div>
+</div>
+
+<div class="contact-details">
+
+<a class="contact-item" href="tel:+917053601929">
+<span class="contact-icon">☎</span>
+<span>
+<small>CALL US</small>
+<b>+91 70536 01929</b>
+</span>
+</a>
+
+<a class="contact-item"
+href="https://www.google.com/maps/search/?api=1&query=Shri+Shyam+Photo+Studio+Gift+Gallery+Sector+4+Gurugram"
+target="_blank">
+<span class="contact-icon">⌖</span>
+<span>
+<small>FIND OUR STORE</small>
+<b>Sector 4, Gurugram, Haryana</b>
+</span>
+</a>
+
+<a class="contact-item"
+href="https://wa.me/917053601929"
+target="_blank">
+<span class="contact-icon">✉</span>
+<span>
+<small>WHATSAPP ENQUIRY</small>
+<b>Chat With The Store</b>
+</span>
+</a>
+
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-brand">
+✦ SHRI SHYAM PHOTO STUDIO & GIFT GALLERY
+</div>
+<p>Sector 4, Gurugram · +91 70536 01929</p>
+<p style="margin-top:12px">
+© 2026 Shri Shyam. All Rights Reserved.
+</p>
+</div>
+</footer>
+
+<a class="whatsapp-float"
+href="https://wa.me/917053601929"
+target="_blank"
+aria-label="WhatsApp">
+✆
+</a>
+
+</body>
+</html>
